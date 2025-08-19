@@ -20,14 +20,14 @@ fi
 
 # Add text to the image using ImageMagick
 convert -size 1820x \
-    -background none -fill black -font "Nimbus-Sans-Bold" -pointsize 210 caption:"$text" \
+    -background none -fill black -font "./NimbusSanL-Bol.otf" -pointsize 210 caption:"$text" \
     miff:- | \
     convert "$input_file" \
     -resize 1920x1080^ -extent 1920x1080 - \
     -gravity northwest -geometry +110+110 -composite \
     miff:- | \
     convert - -size 1820x \
-    -background none -fill "#fdff65" -font "Nimbus-Sans-Bold" -pointsize 210 caption:"$text" \
+    -background none -fill "#fdff65" -font "./NimbusSanL-Bol.otf" -pointsize 210 caption:"$text" \
     -gravity northwest -geometry +100+100 -composite \
     "$output_file"
 
